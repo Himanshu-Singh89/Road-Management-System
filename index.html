@@ -1,43 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Road Management System</title>
+    <title>Smart Road Management System - India</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header>
-        <h1>🚧 Road Management System</h1>
-        <p>Manage roads, report problems and track repairs</p>
+        <div class="header-content">
+            <div>
+                <h1>🚧 Smart Road Management System</h1>
+                <p>All-India Highway, City & Rural Road Issue Tracker</p>
+            </div>
+            <div id="userControls" class="user-controls">
+                <!-- Login/Logout button yahan JS se aayega -->
+            </div>
+        </div>
     </header>
 
     <nav>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#report">Report Issue</a>
-        <a href="#complaints">Complaints</a>
+        <a href="#dashboard">📊 Dashboard</a>
+        <a href="#report">📝 Report Issue</a>
+        <a href="#complaints">📋 All Complaints</a>
     </nav>
 
-    <main>
+    <!-- AUTH MODAL (Login / Register) -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div class="auth-tabs">
+                <button id="loginTab" class="active-tab">Login</button>
+                <button id="signupTab">Create Account</button>
+            </div>
 
+            <!-- Login Form -->
+            <form id="loginForm">
+                <h3>Welcome Back</h3>
+                <label>Email or Mobile Number:</label>
+                <input type="text" id="loginIdentifier" placeholder="Enter email or 10-digit mobile" required>
+                
+                <label>Password:</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+                
+                <button type="submit" class="primary-btn">Login</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" style="display: none;">
+                <h3>Create Citizen Account</h3>
+                <label>Full Name:</label>
+                <input type="text" id="signupName" placeholder="Enter your full name" required>
+
+                <label>Email or Mobile Number:</label>
+                <input type="text" id="signupIdentifier" placeholder="e.g. rahul@gmail.com or 9876543210" required>
+
+                <label>Create Password:</label>
+                <input type="password" id="signupPassword" placeholder="Create a password" required>
+
+                <button type="submit" class="primary-btn">Register & Login</button>
+            </form>
+        </div>
+    </div>
+
+    <main>
         <!-- Dashboard -->
         <section id="dashboard">
-            <h2>Dashboard</h2>
-
+            <h2>Live Dashboard</h2>
             <div class="cards">
                 <div class="card">
-                    <h3>Total Complaints</h3>
+                    <h3>Total Reports</h3>
                     <p id="total">0</p>
                 </div>
-
-                <div class="card">
-                    <h3>Pending Issues</h3>
+                <div class="card pending-card">
+                    <h3>Pending Repairs</h3>
                     <p id="pending">0</p>
                 </div>
-
-                <div class="card">
+                <div class="card resolved-card">
                     <h3>Resolved Issues</h3>
                     <p id="resolved">0</p>
                 </div>
@@ -46,63 +86,145 @@
 
         <!-- Report Issue -->
         <section id="report">
-            <h2>Report Road Problem</h2>
+            <h2>Report a Road Problem</h2>
+            <p id="loginWarning" class="warning-banner">
+                ⚠️ Please <a href="#" id="openAuthFromBanner">Login or Create an Account</a> using your Mobile Number or Email to submit a road complaint.
+            </p>
 
             <form id="roadForm">
+                <div class="form-grid">
+                    <div>
+                        <label>State / Union Territory:</label>
+                        <select id="state" required>
+                            <option value="">-- Select State / UT --</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Delhi (NCT)">Delhi (NCT)</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Ladakh">Ladakh</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                        </select>
+                    </div>
 
-                <label>Road Name:</label>
-                <input type="text" id="roadName"
-                       placeholder="Enter road name" required>
+                    <div>
+                        <label>Road Category:</label>
+                        <select id="roadType" required>
+                            <option value="">-- Select Road Type --</option>
+                            <option value="National Highway (NH)">National Highway (NH)</option>
+                            <option value="Expressway">Expressway</option>
+                            <option value="State Highway (SH)">State Highway (SH)</option>
+                            <option value="City Main Road">City Main Road</option>
+                            <option value="District / Town Road">District / Town Road</option>
+                            <option value="Village / Rural Road">Village / Rural Road</option>
+                            <option value="International Border Road">International Border Road</option>
+                        </select>
+                    </div>
+                </div>
 
-                <label>Location:</label>
-                <input type="text" id="location"
-                       placeholder="Enter location" required>
+                <div class="form-grid">
+                    <div>
+                        <label>Road / Highway Name & Number:</label>
+                        <input type="text" id="roadName" placeholder="e.g. NH-44, MG Road, Yamuna Expressway" required>
+                    </div>
 
-                <label>Problem Type:</label>
-                <select id="problem" required>
-                    <option value="">Select Problem</option>
-                    <option value="Pothole">Pothole</option>
-                    <option value="Broken Road">Broken Road</option>
-                    <option value="Water Logging">Water Logging</option>
-                    <option value="Street Light">Street Light</option>
-                    <option value="Other">Other</option>
-                </select>
+                    <div>
+                        <label>City / District / Landmark:</label>
+                        <input type="text" id="location" placeholder="e.g. Near Connaught Place, New Delhi" required>
+                    </div>
+                </div>
 
-                <label>Priority:</label>
-                <select id="priority" required>
-                    <option value="Low">Low</option>
-                    <option value="Medium">Medium</option>
-                    <option value="High">High</option>
-                </select>
+                <!-- Live GPS Location Box -->
+                <div class="gps-box">
+                    <button type="button" id="getLocationBtn" class="gps-btn">📍 Fetch My Live GPS Location</button>
+                    <span id="gpsStatus">No live GPS coordinates attached yet.</span>
+                    <input type="hidden" id="gpsCoords">
+                </div>
 
-                <button type="submit">Submit Complaint</button>
+                <div class="form-grid">
+                    <div>
+                        <label>Problem Type:</label>
+                        <select id="problem" required>
+                            <option value="">-- Select Problem --</option>
+                            <option value="Deep Pothole">Deep Pothole</option>
+                            <option value="Broken / Damaged Road">Broken / Damaged Road</option>
+                            <option value="Water Logging / Flooding">Water Logging / Flooding</option>
+                            <option value="Broken Street Light">Broken Street Light</option>
+                            <option value="Landslide / Road Block">Landslide / Road Block</option>
+                            <option value="Missing Signboard / Divider">Missing Signboard / Divider</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
 
+                    <div>
+                        <label>Urgency / Priority:</label>
+                        <select id="priority" required>
+                            <option value="Low">Low (Minor issue)</option>
+                            <option value="Medium" selected>Medium (Needs attention)</option>
+                            <option value="High">High (Accident risk / Emergency)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Detailed Description:</label>
+                <textarea id="description" rows="3" placeholder="Describe the exact road condition, traffic impact, etc..." required></textarea>
+
+                <!-- Photo Upload -->
+                <label>Upload Road Photo (Evidence):</label>
+                <input type="file" id="roadPhoto" accept="image/*">
+                <div id="photoPreviewContainer" style="display: none;">
+                    <img id="photoPreview" src="" alt="Road Preview">
+                </div>
+
+                <button type="submit" class="primary-btn">🚀 Submit Road Complaint</button>
             </form>
         </section>
 
-        <!-- Complaints -->
+        <!-- Complaints List -->
         <section id="complaints">
-            <h2>Road Complaints</h2>
+            <h2>Reported Road Issues</h2>
 
-            <input type="text" id="search"
-                   placeholder="Search by road or location...">
-
-            <select id="filter">
-                <option value="All">All Complaints</option>
-                <option value="Pending">Pending</option>
-                <option value="Resolved">Resolved</option>
-            </select>
+            <div class="filter-bar">
+                <input type="text" id="search" placeholder="🔍 Search by State, Highway, City, or Road...">
+                <select id="filter">
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
 
             <div id="complaintList"></div>
         </section>
-
     </main>
 
     <footer>
-        <p>© 2026 Road Management System | Student Project</p>
+        <p>© 2026 Smart Road Management System (India) | Student Project</p>
     </footer>
 
     <script src="script.js"></script>
-
 </body>
 </html>
